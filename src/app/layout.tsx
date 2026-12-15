@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'CupidBox — 12 Months Dating App Premium',
-  description: 'Unlock dating app premium for 12 full months with CupidBox.',
+  description: 'CupidBox — premium dating and matrimony app bundles with 12-month validity.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
