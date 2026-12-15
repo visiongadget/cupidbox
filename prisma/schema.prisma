@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  CREATED
+  PAID
+  CANCELED
+  REVERTED
+  CHARGEBACK
+}
+
+model Order {
+  ref             String      @id @db.VarChar(40)
+  bundle          String      @db.VarChar(8)
+  label           String      @db.VarChar(32)
+  apps            Int
+  amount          Decimal     @db.Decimal(10, 2)
+  payableAmount   Decimal?    @db.Decimal(10, 2)
+  paidAmount      Decimal?    @db.Decimal(10, 2)
+  name            String?     @db.VarChar(80)
+  phone           String      @db.VarChar(16)
+  email           String      @db.VarChar(160)
+  status          OrderStatus @default(CREATED)
+  statusReason    String?     @db.VarChar(64)
+  payplusOrderId  String?     @db.VarChar(64)
+  coupon          String?     @db.VarChar(32)
+  utr             String?     @db.VarChar(32)
+  expiresAt       DateTime?
+  statusCheckedAt DateTime?
+  dispute         Json?
+  createdAt       DateTime    @default(now())
+  paidAt          DateTime?
+  webhookEvents   WebhookEvent[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@index([payplusOrderId])
+}
+
+model WebhookEvent {
+  eventId    String   @id @db.VarChar(120)
+  eventType  String   @db.VarChar(48)
+  orderRef   String?  @db.VarChar(40)
+  receivedAt DateTime @default(now())
+  order      Order?   @relation(fields: [orderRef], references: [ref], onDelete: SetNull)
+
+  @@index([receivedAt])
+}
+
+model Coupon {
+  code          String   @id @db.VarChar(32)
+  discountType  String   @db.VarChar(12)
+  discountValue Decimal  @db.Decimal(10, 2)
+  maxUses       Int?
+  usedCount     Int      @default(0)
+  active        Boolean  @default(true)
+  startsAt      DateTime?
+  expiresAt     DateTime?
+  createdAt     DateTime @default(now())
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique @db.VarChar(128)
+  adminEmail String  @db.VarChar(160)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
