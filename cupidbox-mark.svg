@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6E7C1"/>
+      <stop offset="0.45" stop-color="#E6C27A"/>
+      <stop offset="1" stop-color="#B8903A"/>
+    </linearGradient>
+    <linearGradient id="goldLid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF3D6"/>
+      <stop offset="0.5" stop-color="#EFD39A"/>
+      <stop offset="1" stop-color="#C9A24B"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F3E3BC"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- box body -->
+  <rect x="24" y="62" width="72" height="44" rx="9" fill="url(#gold)"/>
+  <rect x="24" y="62" width="72" height="44" rx="9" fill="url(#shade)"/>
+  <!-- ribbon on body -->
+  <rect x="55" y="62" width="10" height="44" fill="#1A1305" opacity=".85"/>
+  <!-- lid -->
+  <rect x="17" y="49" width="86" height="18" rx="7" fill="url(#goldLid)"/>
+  <rect x="55" y="49" width="10" height="18" fill="#1A1305" opacity=".85"/>
+  <!-- lid highlight -->
+  <rect x="21" y="52" width="40" height="3" rx="1.5" fill="#FFFFFF" opacity=".55"/>
+
+  <!-- heart rising from the box -->
+  <path d="M60 46.5 C54.5 40.5 42 38.5 42 27.5 C42 21.2 47 17 52.2 17 C55.6 17 58.5 18.9 60 21.6 C61.5 18.9 64.4 17 67.8 17 C73 17 78 21.2 78 27.5 C78 38.5 65.5 40.5 60 46.5 Z"
+        fill="url(#heart)" stroke="#1A1305" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- heart gloss -->
+  <path d="M49.5 24.5 C50.5 21.5 53.5 20.3 55.5 20.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+
+  <!-- cupid's arrow: dark underlay + gold stroke so it reads on any background -->
+  <g stroke="#1A1305" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".9">
+    <path d="M34 44 L84 14"/><path d="M84 14 L76.5 15.2 M84 14 L82.6 21.4"/><path d="M38.5 41.3 L33.2 36.2 M41 39.8 L38.2 33.2"/>
+  </g>
+  <g stroke="#E6C27A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M34 44 L84 14"/><path d="M84 14 L76.5 15.2 M84 14 L82.6 21.4"/><path d="M38.5 41.3 L33.2 36.2 M41 39.8 L38.2 33.2"/>
+  </g>
+</svg>
