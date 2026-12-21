@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'CupidBox — 12 Months Dating App Premium',
-  description: 'CupidBox — premium dating and matrimony app bundles with 12-month validity.',
+  title: 'CupidBox — Monthly Dating App Premium',
+  description: 'CupidBox — monthly premium dating and matrimony app bundles with secure PayPlus checkout.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
