@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma';
 
 const inputSchema = z.object({
   bundle: z.enum(['309', '499', '999']),
-  name: z.string().trim().max(80).optional().default(''),
+  name: z.string().trim().min(2, 'Enter your full name').max(80),
   phone: z.string().trim().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number'),
   email: z.string().trim().email().max(160),
   coupon: z.string().trim().max(32).optional().default(''),
@@ -45,9 +45,9 @@ export async function POST(request: Request) {
         merchantOrderId: ref,
         returnUrl: callback.toString(),
         customerReference: phone,
-        customer: { name: name || 'Customer', email, phone },
+        customer: { name, email, phone },
         customerMeta: { bundle: plan.label, apps: String(plan.apps), email, phone },
-        ...(name ? { username: name } : {}),
+        username: name,
       }),
       cache: 'no-store',
       signal: AbortSignal.timeout(15000),
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
       data: {
         ref, bundle, label: plan.label, apps: plan.apps, amount: plan.amount,
         payableAmount: data.payableAmount ? String(data.payableAmount) : null,
-        name: name || null, phone, email, status: 'CREATED',
+        name, phone, email, status: 'CREATED',
         payplusOrderId: data.orderId ? String(data.orderId) : null,
         expiresAt: data.expiresAt ? new Date(data.expiresAt) : null,
       },
