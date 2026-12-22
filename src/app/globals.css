@@ -44,3 +44,61 @@ section{position:relative;z-index:1}.sec{padding:72px 0 0}.sec-head{text-align:c
 .cb-modal .checkout-submit{width:100%;min-height:50px;border-radius:12px;background:linear-gradient(100deg,var(--gold-2),var(--gold-pale));color:#1a1305;font-weight:800}
 @media(max-width:600px){.logo-orbit-wrap{height:330px;margin-top:10px}.logo-orbit-ring{width:230px;height:230px}.logo-orbit-item{transform-origin:0 0}.logo-orbit-counter{width:46px;height:46px;left:-23px;top:-23px}.logo-orbit-counter span{top:50px;font-size:8px}.logo-orbit-center{width:110px;height:110px}.logo-orbit-center b{font-size:19px}.cb-modal{padding:25px 20px}}
 @media(prefers-reduced-motion:reduce){.logo-orbit-track,.logo-orbit-counter{animation-play-state:paused}}
+
+
+/* CupidBox premium hero — polished desktop and mobile showcase */
+.hero{padding-top:48px}
+.hero h1{max-width:850px;font-size:clamp(42px,5.6vw,72px);line-height:1.08;letter-spacing:-.035em;margin-top:24px}
+.hero .lede{max-width:610px;font-size:clamp(14px,1.35vw,17px);line-height:1.8;margin-top:20px}
+.app-showcase{height:430px;max-width:1000px;margin:8px auto 0;position:relative;overflow:hidden;isolation:isolate}
+.showcase-backdrop{position:absolute;inset:18px 4% 95px;display:flex;align-items:flex-start;justify-content:space-around;opacity:.28;filter:blur(5px);pointer-events:none}
+.showcase-ghost{width:42px;height:42px;border-radius:12px;background:#17171b;padding:5px;transform:translateY(12px)}
+.showcase-ghost img{width:100%;height:100%;object-fit:contain}
+.ghost-1,.ghost-5{transform:translateY(65px)}.ghost-2,.ghost-6{transform:translateY(25px)}.ghost-3,.ghost-7{transform:translateY(80px)}
+.showcase-platform{position:absolute;left:3%;right:3%;bottom:80px;height:170px;border-radius:50%;transform:perspective(700px) rotateX(61deg);border:1px solid rgba(230,194,122,.19);background:radial-gradient(ellipse at center,rgba(230,194,122,.14),rgba(12,12,14,.02) 65%);box-shadow:0 0 50px rgba(230,194,122,.08),inset 0 -22px 35px rgba(230,194,122,.05)}
+.platform-inner{position:absolute;inset:12px;border:1px solid rgba(230,194,122,.08);border-radius:50%}
+.showcase-icons{position:absolute;left:7%;right:7%;bottom:120px;height:160px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,2.4vw,34px);perspective:900px}
+.showcase-app{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;position:relative}
+.showcase-icon{width:clamp(58px,7.4vw,88px);height:clamp(58px,7.4vw,88px);padding:8px;border-radius:22px;background:linear-gradient(145deg,#29272a,#111114);border:1px solid rgba(230,194,122,.3);box-shadow:0 16px 24px #0009,0 0 22px rgba(230,194,122,.08);transform:translateY(0);transition:transform .35s,box-shadow .35s}
+.showcase-icon img{width:100%;height:100%;object-fit:contain;border-radius:14px}
+.showcase-app span{font-family:var(--serif);font-size:12px;color:var(--gold-pale);white-space:nowrap;text-shadow:0 2px 8px #000}
+.showcase-app-0,.showcase-app-6{transform:translateY(24px) scale(.82);opacity:.9}
+.showcase-app-1,.showcase-app-5{transform:translateY(7px) scale(.94)}
+.showcase-app-2,.showcase-app-4{transform:translateY(-4px)}
+.showcase-app-3{transform:translateY(-20px) scale(1.13);z-index:2}
+.showcase-app-3 .showcase-icon{width:clamp(76px,9vw,108px);height:clamp(76px,9vw,108px);border-radius:25px;background:linear-gradient(145deg,#302b25,#151416);box-shadow:0 22px 38px #000b,0 0 34px rgba(230,194,122,.16)}
+.showcase-caption{position:absolute;bottom:15px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.showcase-caption b{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--gold-pale)}
+.showcase-caption small{font-size:9px;letter-spacing:.22em;color:var(--muted)}
+.hero-cta{margin-top:8px}
+.hero-meta{margin-top:24px}
+@media(min-width:900px){.hdr{padding-top:16px;padding-bottom:16px}.hero{padding-top:50px}.hero h1{max-width:820px}}
+@media(max-width:650px){
+ .strip-top{font-size:8px;letter-spacing:.08em;padding:8px 10px}
+ .hdr{padding:10px 14px;gap:8px}.mark{width:35px;height:35px}.brand-name{font-size:17px}.brand-sub{font-size:7px}.nav-cta{font-size:9px;padding:8px 11px;min-height:36px}
+ .hero{padding-top:30px}.eyebrow{font-size:8px;letter-spacing:.13em;padding:8px 12px}
+ .hero h1{font-size:clamp(36px,10vw,48px);line-height:1.1;max-width:13ch;margin-top:20px}
+ .hero .lede{font-size:13px;line-height:1.7;padding:0 12px;margin-top:14px}
+ .app-showcase{height:330px;margin-top:4px}
+ .showcase-backdrop{inset:8px 2% 90px}.showcase-ghost{width:31px;height:31px;padding:4px}
+ .showcase-platform{left:-2%;right:-2%;bottom:67px;height:130px}
+ .showcase-icons{left:2%;right:2%;bottom:104px;height:130px;gap:clamp(4px,1.6vw,10px)}
+ .showcase-icon{width:clamp(39px,11vw,58px);height:clamp(39px,11vw,58px);padding:5px;border-radius:14px}
+ .showcase-icon img{border-radius:9px}
+ .showcase-app{gap:7px}.showcase-app span{font-size:8px}
+ .showcase-app-0,.showcase-app-6{transform:translateY(16px) scale(.8)}
+ .showcase-app-1,.showcase-app-5{transform:translateY(4px) scale(.9)}
+ .showcase-app-2,.showcase-app-4{transform:translateY(-2px)}
+ .showcase-app-3{transform:translateY(-12px) scale(1.06)}
+ .showcase-app-3 .showcase-icon{width:clamp(52px,14vw,72px);height:clamp(52px,14vw,72px);border-radius:17px}
+ .showcase-caption{bottom:10px}.showcase-caption b{font-size:18px}.showcase-caption small{font-size:7px;letter-spacing:.13em}
+ .hero-cta{padding:0 12px;gap:9px}.hero-cta .btn{width:100%;max-width:320px;min-height:48px;padding:13px 18px;font-size:10px}
+ .hero-meta{font-size:8px;letter-spacing:.08em;gap:8px 14px;margin-top:18px}
+ .sec{padding-top:48px}.sec-head{margin-bottom:24px}.sec-head p{font-size:13px}
+ .trust-grid{grid-template-columns:1fr;gap:10px}.trust{padding:17px}
+ .price-grid{padding:0 12px;gap:13px}.card{padding:24px 19px 20px;border-radius:19px}.price .num{font-size:50px}
+ .app-list{grid-template-columns:1fr 1fr;gap:8px}.app-row{padding:10px;gap:8px}.app-row img{width:34px;height:34px}.app-row b{font-size:11px}.app-row span{font-size:9px}
+ .faq{padding:15px}.faq summary{font-size:13px}
+ .footnav{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.showcase-icon{transition:none}}
